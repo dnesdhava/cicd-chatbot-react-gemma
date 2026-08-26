@@ -44,13 +44,11 @@ npm run build
 | `VITE_GOOGLE_AI_API_KEY` | Google AI Studio key | *(required)* |
 | `VITE_GEMMA_MODEL` | Model id | `gemma-4-31b-it` |
 
-## ☁️ Deployment (added during class)
+## ☁️ Deployment
 
-This repository intentionally ships **without** a CI/CD workflow — the pipeline is
-built live as a classroom demonstration.
-
-When the workflow is added, it will build the app and publish it to GitHub Pages,
-reading the API key from a repository secret at build time:
+The [GitHub Actions workflow](.github/workflows/ci.yml) validates every push and
+pull request targeting `main`. A push to `main` also builds the app and publishes
+it to GitHub Pages, reading the API key from a repository secret at build time:
 
 1. **Settings → Secrets and variables → Actions → New repository secret**
    Name: `VITE_GOOGLE_AI_API_KEY`, value: your key.
