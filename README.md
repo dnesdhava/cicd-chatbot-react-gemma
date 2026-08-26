@@ -29,11 +29,11 @@ Get an API key at [aistudio.google.com/apikey](https://aistudio.google.com/apike
 
 ## 🧪 Testing
 
-The project does not currently include an automated test suite. Run the available
-static checks and production build validation with:
+Run the static checks, automated tests, and production build validation with:
 
 ```bash
 npm run lint
+npm run test
 npm run build
 ```
 

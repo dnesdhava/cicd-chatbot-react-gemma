@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import BrandImage from './components/BrandImage';
 import ChatInput from './components/ChatInput';
 import ChatMessage from './components/ChatMessage';
+import {
+  applyBrandingToDocument,
+  DEFAULT_BRANDING,
+  loadBranding,
+  PRODUCT_NAME,
+  type Branding,
+} from './lib/branding';
 import { activeModel, askGemma } from './lib/gemma';
 import type { Message } from './types';
 import './App.css';
@@ -20,7 +28,23 @@ export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [branding, setBranding] = useState<Branding>(DEFAULT_BRANDING);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    void loadBranding().then((loadedBranding) => {
+      if (isMounted) setBranding(loadedBranding);
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    applyBrandingToDocument(branding);
+  }, [branding]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -42,13 +66,33 @@ export default function App() {
     }
   }
 
+  const brandIdentity = (
+    <>
+      <BrandImage
+        src={branding.logo.title}
+        alt={`${branding.organizationName} logo`}
+        fallback="HN"
+        className="header__logo"
+      />
+      <div className="header__copy">
+        <h1 className="header__title">{PRODUCT_NAME}</h1>
+        <p className="header__subtitle">
+          {branding.organizationName} | {branding.slogan} | A CI/CD assistant powered by {activeModel}
+        </p>
+      </div>
+    </>
+  );
+
   return (
     <div className="app">
       <header className="header">
-        <div>
-          <h1 className="header__title">CIDBot</h1>
-          <p className="header__subtitle">A CI/CD assistant powered by {activeModel}</p>
-        </div>
+        {branding.website ? (
+          <a className="header__brand" href={branding.website} target="_blank" rel="noreferrer">
+            {brandIdentity}
+          </a>
+        ) : (
+          <div className="header__brand">{brandIdentity}</div>
+        )}
         {messages.length > 0 && (
           <button className="header__reset" onClick={() => { setMessages([]); setError(null); }}>
             New chat
@@ -71,12 +115,20 @@ export default function App() {
         )}
 
         {messages.map((message) => (
-          <ChatMessage key={message.id} message={message} />
+          <ChatMessage key={message.id} message={message} branding={branding} />
         ))}
 
         {loading && (
-          <div className="msg msg--model">
-            <span className="msg__who">CIDBot</span>
+          <div className="msg msg--model" role="status" aria-label={`${PRODUCT_NAME} is typing`}>
+            <div className="msg__identity">
+              <BrandImage
+                src={branding.chatbot.face || branding.chatbot.avatar}
+                alt={`${branding.organizationName} chatbot`}
+                fallback="CB"
+                className="msg__avatar"
+              />
+              <span className="msg__who">{PRODUCT_NAME}</span>
+            </div>
             <div className="msg__bubble msg__bubble--typing">
               <span /><span /><span />
             </div>
