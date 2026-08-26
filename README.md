@@ -27,6 +27,16 @@ npm run dev
 
 Get an API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 
+## 🧪 Testing
+
+The project does not currently include an automated test suite. Run the available
+static checks and production build validation with:
+
+```bash
+npm run lint
+npm run build
+```
+
 ## ⚙️ Environment variables
 
 | Variable | Purpose | Default |
