@@ -5,7 +5,9 @@
   --text: #e6edf3;
   --muted: #8b949e;
   --accent: #2f9e6e;
+  --accent-foreground: #fff;
   --user: #1f6feb;
+  --user-foreground: #fff;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
@@ -18,4 +20,11 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+}
+
+button:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
